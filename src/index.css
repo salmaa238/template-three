@@ -1,0 +1,120 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  /* Default brand palette (orange) — overridden at runtime by the theme
+     loaded from the ZAD restaurant settings. Values are "R G B" triplets so
+     Tailwind can compose alpha via rgb(var(--brand-XXX) / <alpha-value>). */
+  --brand-50:  255 247 237;
+  --brand-100: 255 237 213;
+  --brand-200: 254 215 170;
+  --brand-300: 253 186 116;
+  --brand-400: 251 146 60;
+  --brand-500: 249 115 22;
+  --brand-600: 234 88 12;
+  --brand-700: 194 65 12;
+  --brand-800: 154 52 18;
+  --brand-900: 124 45 18;
+}
+
+@layer base {
+  html { scroll-behavior: smooth; }
+  html, body {
+    font-family: 'Alata', 'Tajawal', 'IBM Plex Sans Arabic', ui-sans-serif, system-ui, sans-serif !important;
+    -webkit-font-smoothing: antialiased;
+    overscroll-behavior-y: none;
+  }
+  body {
+    padding-top: env(safe-area-inset-top);
+    padding-bottom: env(safe-area-inset-bottom);
+  }
+  html[dir='rtl'], html[dir='rtl'] body,
+  html[lang='ar'], html[lang='ar'] body {
+    font-family: 'Tajawal', 'IBM Plex Sans Arabic', ui-sans-serif, system-ui, sans-serif !important;
+  }
+  html[dir='rtl'] h1, html[dir='rtl'] h2, html[dir='rtl'] h3,
+  html[dir='rtl'] h4, html[dir='rtl'] h5, html[dir='rtl'] h6,
+  html[dir='rtl'] .font-display, html[dir='rtl'] .font-sans, html[dir='rtl'] .font-alata,
+  html[dir='rtl'] input, html[dir='rtl'] textarea, html[dir='rtl'] select, html[dir='rtl'] button {
+    font-family: 'Tajawal', 'IBM Plex Sans Arabic', ui-sans-serif, system-ui, sans-serif !important;
+  }
+  @media (display-mode: standalone) {
+    body {
+      user-select: none;
+      -webkit-user-select: none;
+      -webkit-tap-highlight-color: transparent;
+    }
+    input, textarea {
+      user-select: text;
+      -webkit-user-select: text;
+    }
+  }
+  *, *::before, *::after {
+    font-family: inherit;
+  }
+  h1, h2, h3, h4, h5, h6,
+  .font-display, .font-sans, .font-alata,
+  input, textarea, select, button {
+    font-family: 'Alata', 'Tajawal', 'IBM Plex Sans Arabic', ui-sans-serif, system-ui, sans-serif !important;
+  }
+  html[dir='rtl'] .rtl-flip {
+    transform: scaleX(-1);
+  }
+}
+
+@layer components {
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-full px-5 py-2.5 font-medium transition focus:outline-none focus:ring-2 focus:ring-offset-2;
+  }
+  .btn-primary {
+    @apply btn bg-brand-600 text-white hover:bg-brand-700 focus:ring-brand-400;
+  }
+  .btn-outline {
+    @apply btn border border-ink-200 bg-white text-ink-900 hover:border-brand-500 hover:text-brand-600 focus:ring-brand-300;
+  }
+  .btn-ghost {
+    @apply btn bg-transparent text-ink-700 hover:bg-ink-100;
+  }
+  .card {
+    @apply rounded-2xl bg-white shadow-soft border border-ink-100;
+  }
+  .chip {
+    @apply inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-medium;
+  }
+  .input {
+    @apply w-full rounded-xl border border-ink-200 bg-white px-4 py-2.5 text-sm text-ink-900 placeholder:text-ink-500 focus:border-brand-500 focus:outline-none focus:ring-2 focus:ring-brand-200;
+  }
+  .label {
+    @apply mb-1.5 block text-sm font-medium text-ink-700;
+  }
+  .section-title {
+    @apply font-display text-3xl md:text-4xl font-bold text-ink-900;
+  }
+}
+
+/* Prose styling for HTML coming out of the ZAD admin's Trix editor —
+   About Us, Terms, Privacy, Refund, Shipping. Mirrors typical Tailwind
+   typography defaults without pulling in the @tailwindcss/typography plugin. */
+.policy-prose { @apply text-ink-700 leading-relaxed; }
+.policy-prose h1 { @apply mb-4 mt-2 font-display text-3xl font-bold text-ink-900; }
+.policy-prose h2 { @apply mb-3 mt-8 font-display text-2xl font-bold text-ink-900; }
+.policy-prose h3 { @apply mb-2 mt-6 font-display text-lg font-semibold text-ink-900; }
+.policy-prose p { @apply mb-4; }
+.policy-prose ul { @apply mb-4 ms-6 list-disc space-y-1.5; }
+.policy-prose ol { @apply mb-4 ms-6 list-decimal space-y-1.5; }
+.policy-prose li { @apply ps-1; }
+.policy-prose a { @apply text-brand-700 underline decoration-brand-200 hover:decoration-brand-500; }
+.policy-prose strong, .policy-prose b { @apply font-semibold text-ink-900; }
+.policy-prose blockquote { @apply my-4 border-s-4 border-brand-200 ps-4 italic text-ink-500; }
+.policy-prose hr { @apply my-6 border-ink-100; }
+.policy-prose table { @apply my-4 w-full border-collapse text-sm; }
+.policy-prose th, .policy-prose td { @apply border border-ink-100 px-3 py-2 text-start; }
+.policy-prose th { @apply bg-ink-50 font-semibold; }
+.policy-prose img { @apply my-4 max-w-full rounded-xl; }
+.policy-prose pre { @apply my-4 overflow-x-auto rounded-xl bg-ink-900 p-4 text-xs text-white; }
+.policy-prose code { @apply rounded bg-ink-100 px-1.5 py-0.5 text-xs; }
+
+::-webkit-scrollbar { width: 8px; height: 8px; }
+::-webkit-scrollbar-thumb { background: #e2e8f0; border-radius: 4px; }
+::-webkit-scrollbar-thumb:hover { background: #cbd5e1; }
